@@ -8,6 +8,8 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using WPF_GIT_test01.Data;
+using WPF_GIT_test01.Models;
 
 namespace WPF_GIT_test01
 {
@@ -19,6 +21,18 @@ namespace WPF_GIT_test01
         public MainWindow()
         {
             InitializeComponent();
+
+           using (var db = new ProductDbContext())
+           {
+                Product p = new Product()
+                {
+                    Productname = "Ásványvíz",
+                    Price = 230
+                };
+
+                db.Products.Add(p);
+                db.SaveChanges();
+           }
         }
     }
 }
